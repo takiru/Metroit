@@ -76,7 +76,7 @@ namespace Metroit.Windows.Forms
             ParentForm.VisibleChanged += (s, e) => Show();
 
             _focusOverlayWindow = new FocusOverlayWindow(OverlayWidth, OverlayColor, CornerRadius);
-            _focusOverlayWindow.Show(clippedOverlayRect, contentRect);
+            _focusOverlayWindow.Show(_control.FindForm(), clippedOverlayRect, contentRect);
         }
 
         /// <summary>

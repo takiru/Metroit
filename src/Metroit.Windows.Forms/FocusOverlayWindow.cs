@@ -51,7 +51,6 @@ namespace Metroit.Windows.Forms
         private const int WS_EX_TRANSPARENT = 0x20;
         private const int WS_EX_NOACTIVATE = 0x8000000;
         private const int WS_EX_TOOLWINDOW = 0x80;
-        private const int WS_EX_TOPMOST = 0x8;
         private const uint ULW_ALPHA = 2;
         private const byte AC_SRC_OVER = 0;
         private const byte AC_SRC_ALPHA = 1;
@@ -110,7 +109,7 @@ namespace Metroit.Windows.Forms
             get
             {
                 CreateParams cp = base.CreateParams;
-                cp.ExStyle |= WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TOPMOST;
+                cp.ExStyle |= WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW;
                 return cp;
             }
         }
@@ -161,10 +160,15 @@ namespace Metroit.Windows.Forms
         /// <summary>
         /// 表示位置とサイズを決定してオーバーレイを表示します。
         /// </summary>
+        /// <param name="owner">オーバーレイを所有するフォーム。</param>
         /// <param name="clippedOverlayRect">オーバーレイの表示領域。</param>
         /// <param name="contentRect">コントロールの表示領域。</param>
-        public void Show(Rectangle clippedOverlayRect, Rectangle contentRect)
+        public void Show(Form owner, Rectangle clippedOverlayRect, Rectangle contentRect)
         {
+            if (Owner != owner)
+            {
+                Owner = owner;
+            }
             Redraw(clippedOverlayRect, contentRect);
             Show();
         }
